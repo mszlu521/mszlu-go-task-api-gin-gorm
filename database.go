@@ -26,11 +26,19 @@ func mysqlConfigFromEnvironment() (*mysqlDriver.Config, error) {
 	if database != "mszlu_task_api_lab" && database != "mszlu_task_api_restore" {
 		return nil, fmt.Errorf("DB_NAME must be mszlu_task_api_lab or mszlu_task_api_restore")
 	}
-	return &mysqlDriver.Config{
-		User: user, Passwd: password, Net: "tcp", Addr: address, DBName: database,
-		Params: map[string]string{"charset": "utf8mb4"}, ParseTime: true, Loc: time.UTC,
-		Timeout: 3 * time.Second, ReadTimeout: 5 * time.Second, WriteTimeout: 5 * time.Second,
-	}, nil
+	config := mysqlDriver.NewConfig()
+	config.User = user
+	config.Passwd = password
+	config.Net = "tcp"
+	config.Addr = address
+	config.DBName = database
+	config.Params = map[string]string{"charset": "utf8mb4"}
+	config.ParseTime = true
+	config.Loc = time.UTC
+	config.Timeout = 3 * time.Second
+	config.ReadTimeout = 5 * time.Second
+	config.WriteTimeout = 5 * time.Second
+	return config, nil
 }
 
 func openMySQLDatabase() (*gorm.DB, error) {
